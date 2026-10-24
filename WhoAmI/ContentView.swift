@@ -58,7 +58,8 @@ struct ContentView: View {
     private func signIn() async {
         do {
             let result = try await Auth.auth().signInAnonymously()
-            status = "ログインしました（\(result.user.uid.prefix(6))…）"
+            status = "ログインしました"
+            print(result.user.uid)
         } catch {
             status = "ログインできませんでした: \(error.localizedDescription)"
         }
